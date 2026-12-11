@@ -1,0 +1,5 @@
+PLACE THE EXACT PROVIDED LOGO IMAGE HERE AS: logo.png
+
+Expected path: school-management-frontend/assets/brand/logo.png
+This file is a placeholder because the logo image was not available in the workspace during Phase 1.
+The frontend references assets/brand/logo.png for the header and favicon.

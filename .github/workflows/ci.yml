@@ -1,0 +1,46 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: ["main", "develop"]
+  pull_request:
+    branches: ["main", "develop"]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate static files exist
+        run: |
+          test -f index.html
+          test -f login.html
+          test -f dashboard.html
+          test -f css/styles.css
+          test -f js/config.js
+          test -f js/api.js
+          test -f js/auth.js
+
+      - name: JavaScript syntax check
+        run: |
+          node --check js/config.js
+          node --check js/api.js
+          node --check js/auth.js
+          node --check js/dashboard.js
+          node --check js/students.js
+          node --check js/staff.js
+          node --check js/fees.js
+          node --check js/attendance.js
+          node --check js/results.js
+          node --check js/communication.js
+          node --check js/chatbot.js
+
+      - name: Run frontend smoke tests
+        run: node --test tests/smoke.test.js

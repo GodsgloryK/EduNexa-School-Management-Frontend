@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Communication | EduNexa</title>
+  <link rel="icon" href="../assets/brand/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/brand/logo.png" alt="EduNexa logo" class="brand-logo brand-logo-sm">
+        <span>EduNexa</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link" href="../dashboard.html">Dashboard</a>
+        <a class="nav-link" href="../students/index.html" data-roles="super_admin,school_admin,teacher,accountant">Students</a>
+        <a class="nav-link" href="../teachers/index.html" data-roles="super_admin,school_admin">Staff</a>
+        <a class="nav-link" href="../parents/index.html" data-roles="super_admin,school_admin">Parents</a>
+        <a class="nav-link" href="../fees/index.html" data-roles="super_admin,school_admin,accountant,parent">Fees</a>
+        <a class="nav-link" href="../attendance/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Attendance</a>
+        <a class="nav-link" href="../results/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Results</a>
+        <a class="nav-link active" href="../communication/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Communication</a>
+        <a class="nav-link" href="../chatbot/index.html">AI Assistant</a>
+      </nav>
+      <button id="logout-btn" class="btn btn-secondary btn-block">Sign out</button>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div><p class="eyebrow">Module</p><h1>Communication</h1></div>
+        <div class="user-badge" id="user-badge"></div>
+      </header>
+      <main class="content">
+        <section class="panel" id="announcement-create-panel">
+          <div class="panel-header"><h2>Publish announcement</h2></div>
+          <div class="panel-body">
+            <form id="announcement-form" class="form-grid" novalidate>
+              <label>Title<input name="title" required></label>
+              <label>Audience
+                <select name="audience"><option value="school">School-wide</option><option value="class">Class</option><option value="role">Role</option></select>
+              </label>
+              <label>Class ID (for class audience)<input name="class_id" type="number" min="1"></label>
+              <label style="grid-column:1/-1;">Message<textarea name="body" rows="4" required style="padding:0.7rem 0.8rem;border:1px solid var(--border);border-radius:6px;font:inherit;"></textarea></label>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Publish</button></div>
+            </form>
+            <p id="announcement-form-msg" class="muted small"></p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header"><h2>Announcements</h2></div>
+          <div class="panel-body">
+            <p id="comm-msg" class="form-error" aria-live="polite"></p>
+            <div id="announcements-list" class="announcement-list muted">Loading...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../js/runtime-config.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/communication.js"></script>
+</body>
+</html>

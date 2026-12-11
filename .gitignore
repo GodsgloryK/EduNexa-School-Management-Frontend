@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env/config (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies/build
+node_modules/
+dist/
+build/
+coverage/
+
+# Local demo artifacts
+uploads/

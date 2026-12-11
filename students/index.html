@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students | EduNexa</title>
+  <link rel="icon" href="../assets/brand/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/brand/logo.png" alt="EduNexa logo" class="brand-logo brand-logo-sm">
+        <span>EduNexa</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link" href="../dashboard.html">Dashboard</a>
+        <a class="nav-link active" href="../students/index.html" data-roles="super_admin,school_admin,teacher,accountant">Students</a>
+        <a class="nav-link" href="../teachers/index.html" data-roles="super_admin,school_admin">Staff</a>
+        <a class="nav-link" href="../parents/index.html" data-roles="super_admin,school_admin">Parents</a>
+        <a class="nav-link" href="../fees/index.html" data-roles="super_admin,school_admin,accountant,parent">Fees</a>
+        <a class="nav-link" href="../attendance/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Attendance</a>
+        <a class="nav-link" href="../results/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Results</a>
+        <a class="nav-link" href="../communication/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Communication</a>
+        <a class="nav-link" href="../chatbot/index.html">AI Assistant</a>
+      </nav>
+      <button id="logout-btn" class="btn btn-secondary btn-block">Sign out</button>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div><p class="eyebrow">Module</p><h1>Students</h1></div>
+        <div class="user-badge" id="user-badge"></div>
+      </header>
+      <main class="content">
+        <section class="panel">
+          <div class="panel-header row-between">
+            <h2>Student records</h2>
+            <div class="row-gap">
+              <input id="student-search" class="input" type="search" placeholder="Search name or admission no.">
+              <button id="student-search-btn" class="btn btn-secondary" type="button">Search</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <p id="students-msg" class="form-error" aria-live="polite"></p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Admission No.</th><th>Name</th><th>Class ID</th><th>Status</th><th>Active</th></tr></thead>
+                <tbody id="students-tbody"><tr><td colspan="5" class="muted">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="student-create-panel">
+          <div class="panel-header"><h2>Register student</h2></div>
+          <div class="panel-body">
+            <form id="student-form" class="form-grid" novalidate>
+              <label>Admission number<input name="admission_number" required></label>
+              <label>First name<input name="first_name" required></label>
+              <label>Last name<input name="last_name" required></label>
+              <label>Middle name<input name="middle_name"></label>
+              <label>Gender
+                <select name="gender">
+                  <option value="">Select</option><option>Male</option><option>Female</option>
+                </select>
+              </label>
+              <label>Date of birth<input name="date_of_birth" type="date"></label>
+              <label>Class ID<input name="current_class_id" type="number" min="1"></label>
+              <label>Status<input name="status" value="active"></label>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Save student</button>
+              </div>
+            </form>
+            <p id="student-form-msg" class="muted small"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../js/runtime-config.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/students.js"></script>
+</body>
+</html>

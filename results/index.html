@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results | EduNexa</title>
+  <link rel="icon" href="../assets/brand/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/brand/logo.png" alt="EduNexa logo" class="brand-logo brand-logo-sm">
+        <span>EduNexa</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link" href="../dashboard.html">Dashboard</a>
+        <a class="nav-link" href="../students/index.html" data-roles="super_admin,school_admin,teacher,accountant">Students</a>
+        <a class="nav-link" href="../teachers/index.html" data-roles="super_admin,school_admin">Staff</a>
+        <a class="nav-link" href="../parents/index.html" data-roles="super_admin,school_admin">Parents</a>
+        <a class="nav-link" href="../fees/index.html" data-roles="super_admin,school_admin,accountant,parent">Fees</a>
+        <a class="nav-link" href="../attendance/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Attendance</a>
+        <a class="nav-link active" href="../results/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Results</a>
+        <a class="nav-link" href="../communication/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Communication</a>
+        <a class="nav-link" href="../chatbot/index.html">AI Assistant</a>
+      </nav>
+      <button id="logout-btn" class="btn btn-secondary btn-block">Sign out</button>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div><p class="eyebrow">Module</p><h1>Results</h1></div>
+        <div class="user-badge" id="user-badge"></div>
+      </header>
+      <main class="content">
+        <section class="panel" id="score-panel">
+          <div class="panel-header"><h2>Record score</h2></div>
+          <div class="panel-body">
+            <form id="score-form" class="form-grid" novalidate>
+              <label>Exam ID<input name="exam_id" type="number" min="1" required></label>
+              <label>Student ID<input name="student_id" type="number" min="1" required></label>
+              <label>Subject ID<input name="subject_id" type="number" min="1" required></label>
+              <label>CA score (0-40)<input name="ca_score" type="number" min="0" max="40" step="0.01" required></label>
+              <label>Exam score (0-60)<input name="exam_score" type="number" min="0" max="60" step="0.01" required></label>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Save score</button></div>
+            </form>
+            <p id="score-form-msg" class="muted small"></p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header row-between">
+            <h2>Scores</h2>
+            <div class="row-gap">
+              <input id="res-exam-id" class="input" type="number" min="1" placeholder="Exam ID">
+              <input id="res-student-id" class="input" type="number" min="1" placeholder="Student ID">
+              <button id="res-filter-btn" class="btn btn-secondary" type="button">Filter</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <p id="results-msg" class="form-error" aria-live="polite"></p>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Exam</th><th>Student</th><th>Subject</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr></thead>
+                <tbody id="results-tbody"><tr><td colspan="7" class="muted">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../js/runtime-config.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>

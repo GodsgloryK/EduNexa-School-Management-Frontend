@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant | EduNexa</title>
+  <link rel="icon" href="../assets/brand/logo.png">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../assets/brand/logo.png" alt="EduNexa logo" class="brand-logo brand-logo-sm">
+        <span>EduNexa</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link" href="../dashboard.html">Dashboard</a>
+        <a class="nav-link" href="../students/index.html" data-roles="super_admin,school_admin,teacher,accountant">Students</a>
+        <a class="nav-link" href="../teachers/index.html" data-roles="super_admin,school_admin">Staff</a>
+        <a class="nav-link" href="../parents/index.html" data-roles="super_admin,school_admin">Parents</a>
+        <a class="nav-link" href="../fees/index.html" data-roles="super_admin,school_admin,accountant,parent">Fees</a>
+        <a class="nav-link" href="../attendance/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Attendance</a>
+        <a class="nav-link" href="../results/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Results</a>
+        <a class="nav-link" href="../communication/index.html" data-roles="super_admin,school_admin,teacher,parent,student">Communication</a>
+        <a class="nav-link active" href="../chatbot/index.html">AI Assistant</a>
+      </nav>
+      <button id="logout-btn" class="btn btn-secondary btn-block">Sign out</button>
+    </aside>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div><p class="eyebrow">Module</p><h1>AI Assistant</h1></div>
+        <div class="user-badge" id="user-badge"></div>
+      </header>
+      <main class="content">
+        <section class="panel">
+          <div class="panel-header"><h2>School AI assistant</h2></div>
+          <div class="panel-body">
+            <p class="muted small">Uses authorized school data for your role. Gemini runs server-side when configured; offline fallback is used otherwise. No sensitive actions are performed automatically.</p>
+            <div id="chat-log" class="chat-log" aria-live="polite"></div>
+            <form id="chat-form" class="chat-form" novalidate>
+              <label for="chat-input" class="muted small">Ask a question</label>
+              <textarea id="chat-input" rows="3" placeholder="e.g. Summarize outstanding fees or today's attendance" required></textarea>
+              <div class="row-gap">
+                <button class="btn btn-primary" type="submit">Send</button>
+                <span id="chat-status" class="muted small"></span>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../js/runtime-config.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/chatbot.js"></script>
+</body>
+</html>
